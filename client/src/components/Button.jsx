@@ -27,4 +27,8 @@ export const Button = ({
   );
 };
 
+<<<<<<< HEAD
 export default Button;
+=======
+export default Button;
+>>>>>>> origin/csdl-Hoang

@@ -5,6 +5,11 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { GuestRoomsPage } from './pages/GuestRoomsPage';
 import { RoomDetailPage } from './pages/RoomDetailPage';
 import { LoginPage } from './pages/LoginPage';
+<<<<<<< HEAD
+=======
+import { RegisterPage } from './pages/RegisterPage';
+import { AccountsPage } from './pages/AccountsPage';
+>>>>>>> origin/csdl-Hoang
 import { LandlordPage } from './pages/LandlordPage';
 import { BillingPage } from './pages/BillingPage';
 import { TenantPage } from './pages/TenantPage';
@@ -18,10 +23,18 @@ export const App = () => {
           <Route index element={<GuestRoomsPage />} />
           <Route path="rooms/:id" element={<RoomDetailPage />} />
           <Route path="login" element={<LoginPage />} />
+<<<<<<< HEAD
+=======
+          <Route path="register" element={<RegisterPage />} />
+>>>>>>> origin/csdl-Hoang
 
           <Route element={<ProtectedRoute allowedRoles={['landlord']} />}>
             <Route path="landlord" element={<LandlordPage />} />
             <Route path="landlord/billing" element={<BillingPage />} />
+<<<<<<< HEAD
+=======
+            <Route path="landlord/accounts" element={<AccountsPage />} />
+>>>>>>> origin/csdl-Hoang
           </Route>
 
           <Route element={<ProtectedRoute allowedRoles={['tenant']} />}>
@@ -35,4 +48,8 @@ export const App = () => {
   );
 };
 
+<<<<<<< HEAD
 export default App;
+=======
+export default App;
+>>>>>>> origin/csdl-Hoang

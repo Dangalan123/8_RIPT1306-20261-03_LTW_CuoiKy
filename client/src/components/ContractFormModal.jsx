@@ -21,17 +21,28 @@ export const ContractFormModal = ({ isOpen, room, onClose, onCreateContract }) =
 
   const isOccupied = room.status !== 'Trống';
 
+<<<<<<< HEAD
   const handleSubmit = (e) => {
     e.preventDefault();
+=======
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+>>>>>>> origin/csdl-Hoang
     if (isOccupied) {
       setError('Phòng đang có hợp đồng hiệu lực, không thể tạo hợp đồng mới.');
       return;
     }
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/csdl-Hoang
     if (!tenantName.trim()) {
       setError('Vui lòng nhập họ tên người thuê.');
       return;
     }
 
+<<<<<<< HEAD
     onCreateContract({
       roomId: room.id,
       tenantName: tenantName.trim(),
@@ -39,6 +50,19 @@ export const ContractFormModal = ({ isOpen, room, onClose, onCreateContract }) =
       startDate,
     });
     onClose();
+=======
+    try {
+      await onCreateContract({
+        roomId: room.id,
+        tenantName: tenantName.trim(),
+        phone: phone.trim(),
+        startDate,
+      });
+      onClose();
+    } catch (err) {
+      setError(err?.message || 'Không tạo được hợp đồng.');
+    }
+>>>>>>> origin/csdl-Hoang
   };
 
   return (
@@ -96,4 +120,9 @@ export const ContractFormModal = ({ isOpen, room, onClose, onCreateContract }) =
     </Modal>
   );
 };
+<<<<<<< HEAD
 export default ContractFormModal;
+=======
+
+export default ContractFormModal;
+>>>>>>> origin/csdl-Hoang

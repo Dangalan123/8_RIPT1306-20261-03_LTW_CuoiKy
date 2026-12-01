@@ -5,4 +5,8 @@ export const store = configureStore({
   reducer: {
     app: appReducer,
   },
+<<<<<<< HEAD
 });
+=======
+});
+>>>>>>> origin/csdl-Hoang

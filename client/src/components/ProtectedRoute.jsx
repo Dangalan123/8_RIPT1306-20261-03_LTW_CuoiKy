@@ -14,4 +14,9 @@ export const ProtectedRoute = ({ allowedRoles = [] }) => {
 
   return <Outlet />;
 };
+<<<<<<< HEAD
 export default ProtectedRoute;
+=======
+
+export default ProtectedRoute;
+>>>>>>> origin/csdl-Hoang

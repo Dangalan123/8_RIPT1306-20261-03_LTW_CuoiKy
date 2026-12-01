@@ -45,4 +45,8 @@ export const Modal = ({ isOpen, title, onClose, children, maxWidth = 'max-w-lg' 
   );
 };
 
+<<<<<<< HEAD
 export default Modal;
+=======
+export default Modal;
+>>>>>>> origin/csdl-Hoang

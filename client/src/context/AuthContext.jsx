@@ -1,8 +1,15 @@
 import { createContext, useContext, useState, useCallback } from 'react';
+<<<<<<< HEAD
 
 const AuthContext = createContext(null);
 
 const STORAGE_KEY = 'nt_auth_session';
+=======
+import { SESSION_KEY } from '../api/axiosClient';
+
+const AuthContext = createContext(null);
+const STORAGE_KEY = SESSION_KEY;
+>>>>>>> origin/csdl-Hoang
 
 const readStoredSession = () => {
   try {
@@ -55,4 +62,8 @@ export const useAuth = () => {
     throw new Error('useAuth phải được dùng bên trong AuthProvider');
   }
   return context;
+<<<<<<< HEAD
 };
+=======
+};
+>>>>>>> origin/csdl-Hoang
