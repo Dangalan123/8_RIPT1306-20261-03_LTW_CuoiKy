@@ -7,9 +7,5 @@ export const Footer = () => {
     </footer>
   );
 };
-<<<<<<< HEAD
-export default Footer;
-=======
 
 export default Footer;
->>>>>>> origin/csdl-Hoang
