@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-<<<<<<< HEAD
-=======
 import { useSelector } from 'react-redux';
->>>>>>> origin/csdl-Hoang
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { Button } from './Button';
@@ -20,8 +17,6 @@ export const Navbar = () => {
   const { darkMode, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
-<<<<<<< HEAD
-=======
     const pendingCount = useSelector(
     (state) =>
       state.app.accounts.filter((a) => a.role === 'tenant' && a.status === 'Chờ duyệt').length
@@ -37,7 +32,6 @@ export const Navbar = () => {
       )}
     </>
   );
->>>>>>> origin/csdl-Hoang
 
   const handleLogout = () => {
     logout();
@@ -49,11 +43,7 @@ export const Navbar = () => {
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link to="/" className="text-lg font-bold text-indigo-600 dark:text-indigo-400">
-<<<<<<< HEAD
-          NhàTrọ PTIT
-=======
           Nhà Trọ
->>>>>>> origin/csdl-Hoang
         </Link>
 
         {/* Menu desktop */}
@@ -61,10 +51,6 @@ export const Navbar = () => {
           <NavLink to="/" end className={linkClass}>
             Phòng trống
           </NavLink>
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/csdl-Hoang
           {user?.role === 'landlord' && (
             <>
               <NavLink to="/landlord" className={linkClass}>
@@ -73,17 +59,11 @@ export const Navbar = () => {
               <NavLink to="/landlord/billing" className={linkClass}>
                 Hóa đơn & Điện nước
               </NavLink>
-<<<<<<< HEAD
-            </>
-          )}
-
-=======
               <NavLink to="/landlord/accounts" className={linkClass}>
                 {accountsLabel}
               </NavLink>
             </>
           )}
->>>>>>> origin/csdl-Hoang
           {user?.role === 'tenant' && (
             <NavLink to="/tenant" className={linkClass}>
               Phòng của tôi
@@ -110,12 +90,6 @@ export const Navbar = () => {
               </Button>
             </div>
           ) : (
-<<<<<<< HEAD
-            <Link to="/login">
-              <Button>Đăng nhập</Button>
-            </Link>
-          )}
-=======
             <div className="flex items-center gap-2">
               <Link to="/register" className="hidden sm:block">
                 <Button variant="secondary">Đăng ký</Button>
@@ -127,7 +101,6 @@ export const Navbar = () => {
             
           )}
 
->>>>>>> origin/csdl-Hoang
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
@@ -160,8 +133,6 @@ export const Navbar = () => {
               >
                 Hóa đơn & Điện nước
               </NavLink>
-<<<<<<< HEAD
-=======
               <NavLink
                 to="/landlord/accounts"
                 className={linkClass}
@@ -169,7 +140,6 @@ export const Navbar = () => {
               >
                 {accountsLabel}
               </NavLink>
->>>>>>> origin/csdl-Hoang
             </>
           )}
           {user?.role === 'tenant' && (
@@ -191,9 +161,5 @@ export const Navbar = () => {
     </header>
   );
 };
-<<<<<<< HEAD
-export default Navbar;
-=======
 
 export default Navbar;
->>>>>>> origin/csdl-Hoang
