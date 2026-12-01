@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-
-=======
 // src/pages/NotFoundPage.jsx
->>>>>>> origin/csdl-Hoang
 import { Link } from 'react-router-dom';
 import { Button } from '../components/Button';
 
@@ -19,10 +15,6 @@ export const NotFoundPage = () => {
       </Link>
     </div>
   );
-<<<<<<< HEAD
-};
-=======
 };
 
 export default NotFoundPage;
->>>>>>> origin/csdl-Hoang

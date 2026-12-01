@@ -1,22 +1,4 @@
 import { useState } from 'react';
-<<<<<<< HEAD
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { InputField } from '../components/InputField';
-import { Button } from '../components/Button';
-
-export const LoginPage = () => {
-  const { login } = useAuth();
-  const navigate = useNavigate();
-  const [roleChoice, setRoleChoice] = useState('landlord');
-  const [email, setEmail] = useState('chutro@nhatro.vn');
-  const [password, setPassword] = useState('123456');
-  const [error, setError] = useState('');
-
-  const handleQuickRole = (nextRole) => {
-    setRoleChoice(nextRole);
-    setEmail(nextRole === 'landlord' ? 'chutro@nhatro.vn' : 'nguyenvanan@nhatro.vn');
-=======
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api, { getApiError } from '../api/axiosClient';
@@ -46,44 +28,15 @@ export const LoginPage = () => {
     setEmail(DEMO_ACCOUNTS[nextRole]);
     setPassword('123456');
     setError('');
->>>>>>> origin/csdl-Hoang
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/csdl-Hoang
     if (!email.trim() || !password.trim()) {
       setError('Vui lòng nhập đầy đủ email và mật khẩu.');
       return;
     }
 
-<<<<<<< HEAD
-    try {
-      const mockUser =
-        roleChoice === 'landlord'
-          ? {
-              id: 'U-LANDLORD-1',
-              name: 'Chủ Trọ Dãy A-B',
-              email,
-              role: 'landlord',
-              roomId: null,
-            }
-          : {
-              id: 'U-TENANT-101',
-              name: 'Nguyễn Văn An',
-              email,
-              role: 'tenant',
-              roomId: 'R101',
-            };
-
-      login({ token: 'demo-jwt-token', user: mockUser });
-      navigate(mockUser.role === 'landlord' ? '/landlord' : '/tenant', { replace: true });
-    } catch {
-      setError('Đăng nhập thất bại. Vui lòng thử lại.');
-=======
     setSubmitting(true);
     try {
       const { data } = await api.post('/auth/login', { email: email.trim(), password });
@@ -93,7 +46,6 @@ export const LoginPage = () => {
       // Server trả lý do cụ thể: sai mật khẩu, đang chờ duyệt, bị từ chối...
       setError(getApiError(err).message);
       setSubmitting(false);
->>>>>>> origin/csdl-Hoang
     }
   };
 
@@ -101,11 +53,6 @@ export const LoginPage = () => {
     <div className="mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <h1 className="text-xl font-bold text-slate-900 dark:text-white">Đăng nhập hệ thống</h1>
       <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-<<<<<<< HEAD
-        Chọn nhanh vai trò để kiểm thử luồng Chủ trọ hoặc Người thuê.
-      </p>
-
-=======
         Chọn nhanh vai trò để điền sẵn tài khoản mẫu (mật khẩu 123456).
       </p>
 
@@ -118,7 +65,6 @@ export const LoginPage = () => {
         </p>
       )}
 
->>>>>>> origin/csdl-Hoang
       <div className="mt-4 flex gap-2">
         <Button
           type="button"
@@ -134,11 +80,7 @@ export const LoginPage = () => {
           onClick={() => handleQuickRole('tenant')}
           className="flex-1"
         >
-<<<<<<< HEAD
-          Người thuê (P.101)
-=======
           Người thuê
->>>>>>> origin/csdl-Hoang
         </Button>
       </div>
 
@@ -166,15 +108,6 @@ export const LoginPage = () => {
             setError('');
           }}
         />
-<<<<<<< HEAD
-        <Button type="submit" className="w-full">
-          Đăng nhập
-        </Button>
-      </form>
-    </div>
-  );
-};
-=======
         <Button type="submit" className="w-full" disabled={submitting}>
           Đăng nhập
         </Button>
@@ -194,4 +127,3 @@ export const LoginPage = () => {
 };
 
 export default LoginPage;
->>>>>>> origin/csdl-Hoang

@@ -44,9 +44,5 @@ export const InputField = ({
     </div>
   );
 };
-<<<<<<< HEAD
-export default InputField;
-=======
 
 export default InputField;
->>>>>>> origin/csdl-Hoang
