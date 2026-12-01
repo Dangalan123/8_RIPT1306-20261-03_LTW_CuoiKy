@@ -9,9 +9,6 @@ const Repair = require('./models/Repair');
 
 const run = async () => {
   await connectDB();
-
-  // An toàn: mặc định CHỈ nạp khi DB còn trống, không bao giờ xoá dữ liệu đang có.
-  // Muốn xoá sạch và nạp lại: npm run seed:reset  (hoặc node src/seed.js --reset)
   const reset = process.argv.includes('--reset');
   if (!reset && (await User.estimatedDocumentCount()) > 0) {
     console.log('DB đã có dữ liệu -> bỏ qua seed (dùng "npm run seed:reset" nếu thật sự muốn xoá và nạp lại).');

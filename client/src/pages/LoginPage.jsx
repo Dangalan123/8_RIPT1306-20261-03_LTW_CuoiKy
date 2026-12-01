@@ -15,9 +15,9 @@ export const LoginPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [roleChoice, setRoleChoice] = useState('landlord');
-  const [email, setEmail] = useState(DEMO_ACCOUNTS.landlord);
-  const [password, setPassword] = useState('123456');
+  const [roleChoice, setRoleChoice] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -81,7 +81,7 @@ export const LoginPage = () => {
           onClick={() => handleQuickRole('tenant')}
           className="flex-1"
         >
-          Người thuê (P.101)
+          Người thuê
         </Button>
       </div>
 
