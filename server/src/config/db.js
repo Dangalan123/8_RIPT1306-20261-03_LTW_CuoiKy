@@ -4,15 +4,17 @@ const dns = require('node:dns');
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 const connectDB = async () => {
-  const uri = process.env.MONGODB_URI;
+  const uri = (process.env.MONGODB_URI || '').trim();
+  // Cố định tên database để lần chạy nào cũng dùng cùng một DB (mặc định: nhatro)
+  const dbName = (process.env.MONGODB_DB || 'nhatro').trim();
 
   if (!uri) {
     throw new Error('Thiếu MONGODB_URI trong file .env');
   }
 
   try {
-    await mongoose.connect(uri);
-    console.log('Đã kết nối MongoDB');
+    await mongoose.connect(uri, { dbName });
+    console.log(`Đã kết nối MongoDB (database: ${mongoose.connection.name})`);
   } catch (error) {
     console.error('Lỗi kết nối MongoDB:', error);
     throw error;
