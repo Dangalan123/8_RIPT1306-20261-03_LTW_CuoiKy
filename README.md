@@ -10,8 +10,9 @@
 ```bash
 cd server
 npm install
-cp .env.example .env      # rồi sửa MONGODB_URI và JWT_SECRET
-npm run seed              # nạp dữ liệu mẫu (mật khẩu mọi tài khoản: 123456)
+npm install dotenv        # doc url
+cp .env.example .env      # exampl format da co san
+                          # da setup truoc khong can run seed
 npm run dev               # http://localhost:5000
 ```
 
