@@ -83,10 +83,33 @@ router.post('/login', async (req, res) => {
   });
   res.json({ token, user: user.toPublic() });
 });
-
-// GET /api/auth/me
 router.get('/me', requireAuth, (req, res) => {
   res.json({ user: req.user.toPublic() });
 });
+router.post('/change-password', requireAuth, async (req, res) => {
+  const currentPassword = typeof req.body?.currentPassword === 'string' ? req.body.currentPassword : '';
+  const newPassword = typeof req.body?.newPassword === 'string' ? req.body.newPassword : '';
 
+  const errors = {};
+  if (!currentPassword) errors.currentPassword = 'Vui lòng nhập mật khẩu hiện tại.';
+  if (newPassword.length < 6) errors.newPassword = 'Mật khẩu mới tối thiểu 6 ký tự.';
+  else if (newPassword === currentPassword) errors.newPassword = 'Mật khẩu mới phải khác mật khẩu hiện tại.';
+  if (Object.keys(errors).length) return res.status(400).json({ message: 'Dữ liệu không hợp lệ.', errors });
+
+  // req.user không có passwordHash (select: false) nên phải đọc lại kèm trường này
+  const user = await User.findById(req.user._id).select('+passwordHash');
+  if (!user) return res.status(401).json({ message: 'Tài khoản không còn hiệu lực.' });
+
+  const ok = await bcrypt.compare(currentPassword, user.passwordHash);
+  if (!ok) {
+    return res
+      .status(400)
+      .json({ message: 'Dữ liệu không hợp lệ.', errors: { currentPassword: 'Mật khẩu hiện tại không đúng.' } });
+  }
+
+  user.passwordHash = await bcrypt.hash(newPassword, 10);
+  await user.save();
+
+  res.json({ message: 'Đổi mật khẩu thành công.' });
+});
 module.exports = router;
