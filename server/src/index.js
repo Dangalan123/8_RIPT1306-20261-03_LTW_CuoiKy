@@ -22,14 +22,10 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: 'Lỗi máy chủ.' });
 });
 
-const start = async () => {
-  if (!process.env.JWT_SECRET) throw new Error('Thiếu JWT_SECRET trong file .env');
-  await connectDB();
+if (process.env.NODE_ENV !== 'production') {
   const port = process.env.PORT || 5000;
   app.listen(port, () => console.log(`Server chạy tại http://localhost:${port}`));
-};
+}
 
-start().catch((err) => {
-  console.error(err.message);
-  process.exit(1);
-});
+// Xuất app cho Vercel Serverless
+module.exports = app;
