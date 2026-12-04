@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const dns = require('node:dns');
 
 // Chỉ đổi DNS sang Google khi chạy ở máy cá nhân (local), trên Vercel giữ mặc định
-if (process.env.NODE_ENV !== 'production') {
+if (!process.env.VERCEL) {
   dns.setServers(['8.8.8.8', '8.8.4.4']);
 }
 
