@@ -1,4 +1,3 @@
-
 import { useMemo } from 'react';
 import { Modal } from './Modal';
 import { Button } from './Button';
@@ -19,7 +18,6 @@ export const InvoicePdfModal = ({ invoice, onClose }) => {
   }, [invoice]);
 
   if (!invoice || !summary) return null;
-
   return (
     <Modal
       isOpen={Boolean(invoice)}
