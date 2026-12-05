@@ -24,7 +24,5 @@ const invoiceSchema = new mongoose.Schema(
 
 // Mỗi phòng chỉ có 1 hóa đơn cho mỗi tháng
 invoiceSchema.index({ roomId: 1, month: 1 }, { unique: true });
-
 applyToJSON(invoiceSchema);
-
 module.exports = mongoose.model('Invoice', invoiceSchema);
