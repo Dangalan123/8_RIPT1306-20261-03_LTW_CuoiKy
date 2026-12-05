@@ -1,4 +1,4 @@
-# 9_LTW_CuoiKy - Hệ thống Quản lý Nhà trọ
+# 8_LTW_CuoiKy - Hệ thống Quản lý Nhà trọ
 
 ## 1. Cấu trúc thư mục
 - `client/`: Frontend (React, Vite, Tailwind CSS, Redux Toolkit, Axios)
