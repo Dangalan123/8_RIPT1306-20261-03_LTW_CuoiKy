@@ -9,10 +9,8 @@
 ### Backend (`server`)
 ```bash
 cd server
-npm install mongoose tai thu vien mongoose
 npm install
 npm install dotenv        # doc url
-
 cp .env.example .env      # exampl format da co san
                           # da setup truoc khong can run seed
 npm run dev               # http://localhost:5000
@@ -21,7 +19,6 @@ npm run dev               # http://localhost:5000
 ### Frontend (`client`)
 ```bash
 cd client
-npm install mongoose 
 npm install
 npm run dev               # http://localhost:5173 (tự chuyển /api sang server :5000)
 ```
