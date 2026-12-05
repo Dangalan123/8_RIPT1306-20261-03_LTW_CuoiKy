@@ -9,6 +9,15 @@ app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
 app.use(express.json({ limit: '3mb' })); 
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error('Lỗi kết nối DB:', err);
+    res.status(500).json({ message: 'Không thể kết nối cơ sở dữ liệu' });
+  }
+});
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/accounts', require('./routes/accounts'));
 app.use('/api/rooms', require('./routes/rooms'));
@@ -22,14 +31,8 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: 'Lỗi máy chủ.' });
 });
 
-const start = async () => {
-  if (!process.env.JWT_SECRET) throw new Error('Thiếu JWT_SECRET trong file .env');
-  await connectDB();
+if (process.env.NODE_ENV !== 'production') {
   const port = process.env.PORT || 5000;
   app.listen(port, () => console.log(`Server chạy tại http://localhost:${port}`));
-};
-
-start().catch((err) => {
-  console.error(err.message);
-  process.exit(1);
-});
+}
+module.exports = app;

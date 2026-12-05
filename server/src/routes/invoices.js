@@ -1,6 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
-const Invoice = require('../models/Invoice');
+const Invoice = require('../models/invoice');
 const Room = require('../models/Room');
 const { requireAuth, requireRole } = require('../middleware/auth');
 
