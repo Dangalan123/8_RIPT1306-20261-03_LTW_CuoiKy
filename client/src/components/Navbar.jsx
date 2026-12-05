@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { Button } from './Button';
+import { ChangePasswordModal } from './ChangePasswordModal';
 
 const linkClass = ({ isActive }) =>
   `rounded-lg px-3 py-2 text-sm font-medium transition ${
@@ -17,6 +18,7 @@ export const Navbar = () => {
   const { darkMode, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [passwordOpen, setPasswordOpen] = useState(false);
     const pendingCount = useSelector(
     (state) =>
       state.app.accounts.filter((a) => a.role === 'tenant' && a.status === 'Chờ duyệt').length
@@ -40,6 +42,7 @@ export const Navbar = () => {
   };
 
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link to="/" className="text-lg font-bold text-indigo-600 dark:text-indigo-400">
@@ -85,6 +88,9 @@ export const Navbar = () => {
               <span className="text-xs text-slate-600 dark:text-slate-300">
                 {`${user.name} (${user.role})`}
               </span>
+              <Button variant="secondary" onClick={() => setPasswordOpen(true)}>
+                Đổi mật khẩu
+              </Button>
               <Button variant="secondary" onClick={handleLogout}>
                 Đăng xuất
               </Button>
@@ -150,6 +156,18 @@ export const Navbar = () => {
           {user && (
             <button
               type="button"
+              onClick={() => {
+                setPasswordOpen(true);
+                setMenuOpen(false);
+              }}
+              className="mt-1 rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              Đổi mật khẩu
+            </button>
+          )}
+          {user && (
+            <button
+              type="button"
               onClick={handleLogout}
               className="mt-1 rounded-lg bg-rose-50 px-3 py-2 text-left text-sm font-medium text-rose-600 dark:bg-rose-950/40 dark:text-rose-400"
             >
@@ -159,6 +177,9 @@ export const Navbar = () => {
         </nav>
       )}
     </header>
+    {/* Đặt ngoài <header> vì header có backdrop-blur làm hỏng vị trí của modal (fixed) */}
+    <ChangePasswordModal isOpen={passwordOpen} onClose={() => setPasswordOpen(false)} />
+    </>
   );
 };
 

@@ -89,4 +89,29 @@ router.get('/me', requireAuth, (req, res) => {
   res.json({ user: req.user.toPublic() });
 });
 
+// POST /api/auth/change-password — dùng chung cho chủ trọ và người thuê (phải đăng nhập)
+// Lưu ý: sai mật khẩu hiện tại trả về 400 (không phải 401) để client không tự đăng xuất.
+router.post('/change-password', requireAuth, async (req, res) => {
+  const currentPassword = typeof req.body.currentPassword === 'string' ? req.body.currentPassword : '';
+  const newPassword = typeof req.body.newPassword === 'string' ? req.body.newPassword : '';
+
+  const errors = {};
+  if (!currentPassword) errors.currentPassword = 'Vui lòng nhập mật khẩu hiện tại.';
+  if (newPassword.length < 6) errors.newPassword = 'Mật khẩu mới tối thiểu 6 ký tự.';
+  else if (newPassword.length > 72) errors.newPassword = 'Mật khẩu mới tối đa 72 ký tự.';
+  else if (newPassword === currentPassword) errors.newPassword = 'Mật khẩu mới phải khác mật khẩu hiện tại.';
+  if (Object.keys(errors).length) return res.status(400).json({ message: 'Dữ liệu không hợp lệ.', errors });
+
+  const user = await User.findById(req.user._id).select('+passwordHash');
+  if (!user || !(await bcrypt.compare(currentPassword, user.passwordHash))) {
+    return res
+      .status(400)
+      .json({ message: 'Dữ liệu không hợp lệ.', errors: { currentPassword: 'Mật khẩu hiện tại không đúng.' } });
+  }
+
+  const passwordHash = await bcrypt.hash(newPassword, 10);
+  await User.updateOne({ _id: user._id }, { $set: { passwordHash } });
+  res.json({ message: 'Đổi mật khẩu thành công.' });
+});
+
 module.exports = router;
