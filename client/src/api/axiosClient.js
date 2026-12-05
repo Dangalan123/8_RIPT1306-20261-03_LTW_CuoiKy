@@ -11,16 +11,16 @@ export const getStoredSession = () => {
   }
 };
 
-const baseURL = import.meta.env.VITE_API_URL
-  ? `${import.meta.env.VITE_API_URL}/api`
-  : '/api';
+const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api' });
 
-const api = axios.create({ baseURL });
+// Tự gắn JWT vào mọi request
 api.interceptors.request.use((config) => {
   const token = getStoredSession()?.token;
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
+
+// Token hết hạn / tài khoản không còn hiệu lực -> đăng xuất và về trang đăng nhập
 api.interceptors.response.use(
   (res) => res,
   (error) => {
@@ -32,6 +32,8 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+// Lấy thông báo lỗi thân thiện từ phản hồi của server
 export const getApiError = (error) => ({
   message: error?.response?.data?.message || 'Không kết nối được máy chủ. Vui lòng thử lại.',
   errors: error?.response?.data?.errors || {},

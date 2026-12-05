@@ -28,6 +28,7 @@ export const ContractFormModal = ({ isOpen, room, onClose, onCreateContract }) =
       setError('Phòng đang có hợp đồng hiệu lực, không thể tạo hợp đồng mới.');
       return;
     }
+
     if (!tenantName.trim()) {
       setError('Vui lòng nhập họ tên người thuê.');
       return;

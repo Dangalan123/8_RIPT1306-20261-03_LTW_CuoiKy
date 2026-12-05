@@ -1,14 +1,12 @@
 
 const mongoose = require('mongoose');
 const dns = require('node:dns');
-
-// Chỉ đổi DNS sang Google khi chạy ở máy cá nhân (local), trên Vercel giữ mặc định
-if (!process.env.VERCEL) {
-  dns.setServers(['8.8.8.8', '8.8.4.4']);
-}
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 const connectDB = async () => {
+  if (mongoose.connection.readyState === 1) return; // đã kết nối (tái sử dụng khi serverless)
   const uri = (process.env.MONGODB_URI || '').trim();
+  // Cố định tên database để lần chạy nào cũng dùng cùng một DB (mặc định: nhatro)
   const dbName = (process.env.MONGODB_DB || 'nhatro').trim();
 
   if (!uri) {
