@@ -5,7 +5,6 @@ import api, { getApiError } from '../api/axiosClient';
 import { useAuth } from '../context/AuthContext';
 import { InputField } from '../components/InputField';
 import { Button } from '../components/Button';
-
 const INITIAL_FORM = {
   name: '',
   email: '',
