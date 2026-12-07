@@ -8,9 +8,9 @@ const router = express.Router();
 router.use(requireAuth);
 
 const STATUSES = ['Mới', 'Đang xử lý', 'Xong'];
-const MAX_IMAGE_LENGTH = 2.5 * 1024 * 1024; // ký tự của chuỗi data URL
+const MAX_IMAGE_LENGTH = 2.5 * 1024 * 1024; 
 
-// GET /api/repairs — chủ trọ thấy tất cả, người thuê chỉ thấy của phòng mình
+// GET /api/repairs — 
 router.get('/', async (req, res) => {
   let filter = {};
   if (req.user.role !== 'landlord') {
@@ -21,7 +21,7 @@ router.get('/', async (req, res) => {
   res.json({ repairs });
 });
 
-// POST /api/repairs  body: { title, imageUrl? } — người thuê gửi yêu cầu cho phòng của mình
+// POST /api/repairs  body: { title, imageUrl? } 
 router.post('/', requireRole('tenant'), async (req, res) => {
   const title = typeof req.body.title === 'string' ? req.body.title.trim() : '';
   const imageUrl = typeof req.body.imageUrl === 'string' ? req.body.imageUrl : '';

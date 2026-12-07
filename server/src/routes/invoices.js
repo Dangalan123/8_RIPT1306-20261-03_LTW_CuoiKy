@@ -1,6 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
-const Invoice = require('../models/Invoice');
+const Invoice = require('../models/invoice');
 const Room = require('../models/Room');
 const { requireAuth, requireRole } = require('../middleware/auth');
 
@@ -9,7 +9,7 @@ router.use(requireAuth);
 
 const MONTH_REGEX = /^\d{4}-(0[1-9]|1[0-2])$/;
 
-// GET /api/invoices — chủ trọ thấy tất cả, người thuê chỉ thấy hóa đơn phòng của mình
+// GET /api/invoices 
 router.get('/', async (req, res) => {
   let filter = {};
   if (req.user.role !== 'landlord') {
@@ -20,7 +20,7 @@ router.get('/', async (req, res) => {
   res.json({ invoices });
 });
 
-// POST /api/invoices/monthly  body: { month, items: [{ roomId, newElectric, newWater }] }
+// POST /api/invoices/monthly  
 router.post('/monthly', requireRole('landlord'), async (req, res) => {
   const { month, items } = req.body;
   if (typeof month !== 'string' || !MONTH_REGEX.test(month)) {
@@ -40,7 +40,7 @@ router.post('/monthly', requireRole('landlord'), async (req, res) => {
   const existing = await Invoice.find({ month, roomId: { $in: roomIds } }).select('roomId');
   const alreadyInvoiced = new Set(existing.map((i) => String(i.roomId)));
 
-  // 1) Kiểm tra toàn bộ trước, có lỗi thì không tạo gì cả
+  //check toan bo trc
   const errors = {};
   const toCreate = [];
   const skipped = [];

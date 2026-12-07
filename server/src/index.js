@@ -1,4 +1,4 @@
-// Chạy local: npm run dev. Trên Vercel file này chỉ export app (không listen).
+// Chạy local
 require('dotenv').config();
 const app = require('./app');
 const connectDB = require('./config/db');

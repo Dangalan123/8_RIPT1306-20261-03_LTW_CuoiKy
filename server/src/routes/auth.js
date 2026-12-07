@@ -12,7 +12,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^(0|\+84)\d{9}$/;
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 
-// POST /api/auth/register — người thuê tự đăng ký, luôn ở trạng thái "Chờ duyệt"
+// POST /api/auth/register 
 router.post('/register', async (req, res) => {
   const name = str(req.body.name);
   const email = str(req.body.email).toLowerCase();
@@ -45,7 +45,7 @@ router.post('/register', async (req, res) => {
       idNumber,
       note,
       passwordHash: await bcrypt.hash(password, 10),
-      role: 'tenant', // không bao giờ nhận role từ client
+      role: 'tenant', 
       status: 'Chờ duyệt',
       desiredRoomId: desiredRoomId || null,
     });
@@ -89,8 +89,7 @@ router.get('/me', requireAuth, (req, res) => {
   res.json({ user: req.user.toPublic() });
 });
 
-// POST /api/auth/change-password — dùng chung cho chủ trọ và người thuê (phải đăng nhập)
-// Lưu ý: sai mật khẩu hiện tại trả về 400 (không phải 401) để client không tự đăng xuất.
+// POST /api/auth/change-password 
 router.post('/change-password', requireAuth, async (req, res) => {
   const currentPassword = typeof req.body.currentPassword === 'string' ? req.body.currentPassword : '';
   const newPassword = typeof req.body.newPassword === 'string' ? req.body.newPassword : '';
