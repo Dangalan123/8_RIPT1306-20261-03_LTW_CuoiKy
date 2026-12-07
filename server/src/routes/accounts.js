@@ -12,7 +12,7 @@ const findTenant = async (id) => {
   return User.findOne({ _id: id, role: 'tenant' });
 };
 
-// GET /api/accounts?status=Chờ duyệt — danh sách tài khoản người thuê
+// GET /api/accounts?status=Chờ duyệt
 router.get('/', async (req, res) => {
   const filter = { role: 'tenant' };
   if (req.query.status) filter.status = String(req.query.status);
@@ -20,7 +20,7 @@ router.get('/', async (req, res) => {
   res.json({ accounts: users.map((u) => u.toPublic()) });
 });
 
-// POST /api/accounts/:id/approve  body: { roomId? } — duyệt, có thể gán luôn phòng trống
+// POST /api/accounts/:id/approve  body: { roomId? } — duyệt
 router.post('/:id/approve', async (req, res) => {
   const user = await findTenant(req.params.id);
   if (!user) return res.status(404).json({ message: 'Không tìm thấy tài khoản.' });
@@ -36,7 +36,6 @@ router.post('/:id/approve', async (req, res) => {
 
   let claimedRoom = null;
   if (roomId) {
-    // Chiếm phòng nguyên tử: chỉ thành công nếu phòng vẫn còn "Trống"
     claimedRoom = await Room.findOneAndUpdate(
       { _id: roomId, status: 'Trống' },
       { status: 'Đang thuê', tenantName: user.name },
@@ -61,12 +60,10 @@ router.post('/:id/approve', async (req, res) => {
   res.json({ account: user.toPublic() });
 });
 
-// POST /api/accounts/:id/reject  body: { reason? }
+// POST /api/accounts/:id/reject  
 router.post('/:id/reject', async (req, res) => {
   const user = await findTenant(req.params.id);
   if (!user) return res.status(404).json({ message: 'Không tìm thấy tài khoản.' });
-
-  // Nếu tài khoản đang giữ phòng thì trả phòng về "Trống"
   if (user.roomId) {
     await Room.findByIdAndUpdate(user.roomId, { status: 'Trống', tenantName: '' });
   }

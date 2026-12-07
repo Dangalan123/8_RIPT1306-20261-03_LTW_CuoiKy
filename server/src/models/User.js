@@ -20,7 +20,7 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Dạng trả về cho client: không bao giờ chứa mật khẩu
+// tra ve client
 userSchema.methods.toPublic = function toPublic() {
   return {
     id: this._id,

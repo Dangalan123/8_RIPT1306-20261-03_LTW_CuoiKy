@@ -3,7 +3,7 @@ const applyToJSON = require('./toJSON');
 
 const invoiceSchema = new mongoose.Schema(
   {
-    code: { type: String, required: true }, // mã hiển thị, VD: HD-202611-P101
+    code: { type: String, required: true },
     roomId: { type: mongoose.Schema.Types.ObjectId, ref: 'Room', required: true },
     roomNumber: { type: String, required: true },
     tenantName: { type: String, default: 'Khách thuê' },
@@ -22,7 +22,6 @@ const invoiceSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Mỗi phòng chỉ có 1 hóa đơn cho mỗi tháng
 invoiceSchema.index({ roomId: 1, month: 1 }, { unique: true });
 applyToJSON(invoiceSchema);
 module.exports = mongoose.model('Invoice', invoiceSchema);

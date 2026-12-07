@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
-// Yêu cầu đăng nhập: đọc "Authorization: Bearer <token>"
+//
 const requireAuth = async (req, res, next) => {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
@@ -14,7 +14,7 @@ const requireAuth = async (req, res, next) => {
     return res.status(401).json({ message: 'Phiên đăng nhập không hợp lệ hoặc đã hết hạn.' });
   }
 
-  // Luôn đọc lại user từ DB để quyền/trạng thái luôn mới nhất
+  // Luôn đọc lại user từ DB
   const user = await User.findById(payload.id);
   if (!user || user.status !== 'Đã duyệt') {
     return res.status(401).json({ message: 'Tài khoản không còn hiệu lực.' });
@@ -24,7 +24,7 @@ const requireAuth = async (req, res, next) => {
   next();
 };
 
-// Không bắt buộc đăng nhập; nếu có token hợp lệ thì gắn req.user (dùng cho API công khai)
+// auth  khach
 const optionalAuth = async (req, res, next) => {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
@@ -34,12 +34,11 @@ const optionalAuth = async (req, res, next) => {
       const user = await User.findById(payload.id);
       if (user && user.status === 'Đã duyệt') req.user = user;
     } catch {
-      // token sai/hết hạn: coi như khách
     }
   }
   next();
 };
-
+//auth user 
 const requireRole =
   (...roles) =>
   (req, res, next) => {
